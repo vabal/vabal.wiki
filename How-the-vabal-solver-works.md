@@ -13,10 +13,10 @@ let ghcVersion = findNewestGhcWhoseBaseVersionRespects baseConstraints
 
 There is one complication, though, in package descriptions there can be conditional statements, like:
 ```cabal
-if impl(GHC >= 6.4)
+if impl(GHC >= 6.4) && os(Linux)
     build-depends: base >=4.10
 
-if flag(bleeding-edge)
+if flag(bleeding-edge) || impl(GHC >= 8.6.3)
     build-depends: base >=4.13
 ```
 There can be four types of conditions:
