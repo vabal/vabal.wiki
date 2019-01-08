@@ -69,4 +69,4 @@ because this is an empty version range that no version can satisfy: `>=4.0 && <4
 
 Therefore, we try all possible truth assignments (so that we can traverse all possible if branches paths) until gives us satisfiable constraints.
 
-This algorithm has O(2^n) complexity, where n is the number of compiler conditions, so beware. But in regular cabal files, `n < 10` usually (checked on Hackage db), so this shouldn't be an issue.
+This algorithm has O(2^n) complexity, where n is the number of unique compiler conditions, so beware. But in regular cabal files, `n <= 12` usually (checked on Hackage db), so this shouldn't be an issue.
